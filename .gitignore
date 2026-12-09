@@ -1,0 +1,9 @@
+.env
+lloreria_env/
+.venv/
+__pycache__/
+*.pyc
+eventos.csv
+redes.txt
+errores.log
+.DS_Store

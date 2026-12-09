@@ -1,8 +1,38 @@
 # La LlorerA
 
+Scraper de eventos tecnológicos en Madrid que los clasifica con OpenAI y les escribe una descripción en tono de humor.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+
+## Descripción
+
 Este proyecto extrae eventos tecnológicos de varias fuentes (Eventbrite, Meetup, GDG Madrid, OpenExpo, Codemotion y Hackathon.com), los clasifica con OpenAI y genera descripciones humorísticas.
 
 Al ejecutarlo se guardan los resultados en `eventos.csv`.
+
+## Características
+
+- Seis fuentes de eventos en `fuentes.py`, cada una como una clase con `obtener_eventos()` que hace scraping con
+  `requests` y BeautifulSoup: Eventbrite, Meetup, GDG Madrid, OpenExpo, Codemotion y Hackathon.com.
+- Clasificación de cada evento en IA, Ciberseguridad, Web, Absurdos u Otro.
+- Descripción sarcástica de cada evento generada con OpenAI.
+- Resultados en `eventos.csv` (titulo, fecha, enlace, categoria, humor) y errores en `errores.log`.
+- Clave de administrador para ejecutar el script en local.
+- Ejecución semanal con GitHub Actions y exportación de *copys* para redes sociales.
+
+## Estructura del proyecto
+
+```
+.
+├── scraper.py          # Flujo principal: fuentes -> clasificación -> humor -> eventos.csv
+├── fuentes.py          # Clases de scraping por fuente y lista `todas`
+├── exportar_redes.py   # Genera redes.txt con copys para TikTok/Instagram
+├── requirements.txt
+├── .env.example        # Plantilla de variables OPENAI_API_KEY y ADMIN_KEY
+└── .github/workflows/weekly.yml
+```
 
 ## Puesta en marcha
 
@@ -59,3 +89,7 @@ Se generará un archivo `redes.txt` con tres eventos y su *copy* listo para comp
 - Guardar los resultados en una base de datos en lugar de CSV.
 - Incluir pruebas automáticas para garantizar el correcto funcionamiento.
 - Mejorar la exportación de contenido para redes sociales.
+
+## Autor
+
+Ariel Arcos — [@0xARCOS](https://github.com/0xARCOS)
